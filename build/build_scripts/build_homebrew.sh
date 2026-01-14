@@ -1,4 +1,15 @@
 #!/bin/bash
+# Build script for building the project using Homebrew-installed dependencies on macOS.
+# Assumes that Homebrew is installed and the necessary packages are already installed 
+# via Homebrew.  Make sure you have updated the SUNDIALS_DIR path to point to your sundials 
+# installation. Before running this script, you will need to run the following commands:
+#
+#   brew install caf netcdf netcdf-fortran lapack
+#   cd build
+#   git clone -b develop_sundials https://github.com/CH-Earth/summa.git
+#   cd build_scripts
+#
+#   Then run this script: ./build_homebrew.sh
 set -euo pipefail
 
 BREW="$(command -v brew)"
@@ -6,6 +17,9 @@ if [[ -z "${BREW}" ]]; then
   echo "Error: brew not found in PATH"
   exit 1
 fi
+
+# Library search path + link flags
+export SUNDIALS_DIR=../../../sundials/install/
 
 # Homebrew prefixes for dependencies
 CAF_PREFIX="$("$BREW" --prefix caf 2>/dev/null || true)"
@@ -21,21 +35,11 @@ prefixes=()
 [[ -n "${LAPACK_PREFIX}" && -d "${LAPACK_PREFIX}" ]] && prefixes+=("${LAPACK_PREFIX}")
 
 export CMAKE_PREFIX_PATH="$(IFS=:; echo "${prefixes[*]}")${CMAKE_PREFIX_PATH:+:${CMAKE_PREFIX_PATH}}"
-SUNDIALS_INSTALL_DIR=Users/tristanmontoya/Projects/sundials/install
-export CMAKE_PREFIX_PATH="$SUNDIALS_INSTALL_DIR/sundials:$CMAKE_PREFIX_PATH"
-
 echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
 
-# If you installed gcc via brew and want to use it (common when Fortran is involved), uncomment:
-# GCC_PREFIX="$("$BREW" --prefix gcc)"
-# export CC="${GCC_PREFIX}/bin/gcc"
-# export CXX="${GCC_PREFIX}/bin/g++"
-# export FC="$(ls -1 "${GCC_PREFIX}"/bin/gfortran* 2>/dev/null | head -n 1)"
+cmake -B ./cmake_build -S ../. \
+  -DUSE_SUNDIALS=ON \
+  -DSPECIFY_LAPACK_LINKS=ON \
+  -DCMAKE_BUILD_TYPE=Release
 
-# ---- Configure + build WITHOUT SUNDIALS ----
-# cmake -B ./cmake_build -S .. -DUSE_V4=ON -DCMAKE_BUILD_TYPE=Debug
-# cmake --build ./cmake_build --target all -j4
-
-# ---- Configure + build WITH SUNDIALS ----
-cmake -B ./cmake_build -S ..
 cmake --build ./cmake_build --target all -j

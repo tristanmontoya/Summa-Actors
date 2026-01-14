@@ -91,7 +91,7 @@ time to compile:
 ### Version 4.x.x Build Instructions
   1) git clone https://github.com/uofs-simlab/Summa-Actors.git
   2) cd Summa-Actors/build/
-  3) git clone -b develop https://github.com/ashleymedin/summa.git
+  3) git clone -b develop_sundials https://github.com/CH-Earth/summa.git
   4) cd build_scripts/
   5) ./build.sh
 
