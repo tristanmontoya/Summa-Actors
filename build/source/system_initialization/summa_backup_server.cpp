@@ -4,6 +4,11 @@
 #include "summa_backup_server.hpp"
 #include <chrono>
 #include <thread>
+
+#ifndef HOST_NAME_MAX
+#define HOST_NAME_MAX 255
+#endif
+
 namespace caf {
 
 behavior SummaServer::summa_backup_server_init() {
