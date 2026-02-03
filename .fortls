@@ -1,0 +1,21 @@
+{
+  "source_dirs": [
+    "/Users/tristanmontoya/Projects/Summa-Actors/source",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/source"
+  ],
+  "include_dirs": [
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes/global",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes/file_access_actor",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes/gru_actor",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes/hru_actor",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes/job_actor",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/includes/summa_actor",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/build_scripts/cmake_build",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/build_scripts/cmake_build/mod_files"
+  ],
+  "mod_dirs": [
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/build_scripts/cmake_build",
+    "/Users/tristanmontoya/Projects/Summa-Actors/build/build_scripts/cmake_build/mod_files"
+  ]
+}

@@ -40,6 +40,7 @@ echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
 cmake -B ./cmake_build -S ../. \
   -DUSE_SUNDIALS=ON \
   -DSPECIFY_LAPACK_LINKS=ON \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
   -DCMAKE_BUILD_TYPE=Release
 
 cmake --build ./cmake_build --target all -j
